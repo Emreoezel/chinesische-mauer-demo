@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Chinesische Mauer, Restaurant in Köln-Longerich</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chinesisches Restaurant in Köln-Longerich. Speisekarte, Buffet und Speisen zum Mitnehmen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#190c08">
+<link rel="stylesheet" href="css/basis.css?v=12">
+<link rel="stylesheet" href="css/gestaltung.css?v=12">
+<link rel="stylesheet" href="css/schuppen.css?v=12">
+</head>
+<body>
+<a class="sprung" href="#karte">Zur Speisekarte springen</a>
+<header id="kopf"><div class="reihe">
+ <a class="logo" href="#start">Chinesische Mauer<small>Köln-Longerich</small></a>
+ <nav aria-label="Hauptmenü"><a href="#karte">Karte</a><a href="#buffet">Buffet</a><a href="#restaurant">Restaurant</a><a href="#kontakt">Kontakt</a></nav>
+ <a class="anruf" href="tel:+4922194589740" aria-label="Anrufen: 0221 945 897 40"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.500 2.500H3.500a1 1 0 0 0-1 1.100A14.500 14.500 0 0 0 16.400 17.500a1 1 0 0 0 1.100-1v-3l-4-1.500-1.500 2A11 11 0 0 1 6 8l2-1.500z"/></svg><span>0221 945 897 40</span></a>
+</div></header>
+<main>
+
+<section id="start">
+ <div class="buehne"><div class="fenster">
+  <img src="bilder/menue-platte.jpg" width="1617" height="973" alt="Warmhalteplatte mit knusprigem Fleisch, gebratenem Gemüse und einer Schale Sauce in der Mitte">
+  <canvas id="dampf" aria-hidden="true"></canvas>
+ </div></div>
+ <div class="ansage">
+  <p class="siegel" lang="zh" aria-hidden="true"><span>长</span><span>城</span><span>酒</span><span>楼</span></p>
+  <h1>Chinesische <span>Mauer</span></h1>
+  <p class="unter">Chinesische Küche in Köln-Longerich. Alle Speisen gibt es auch zum Mitnehmen, oder Sie nehmen am Buffet Platz.</p>
+  <div class="knoepfe"><a class="knopf" href="#buffet">Zum Buffet</a></div>
+  <p class="status"></p>
+ </div>
+</section>
+
+<section id="kueche" class="band"><div class="innen">
+ <div class="kopfzeile"><h2>Aus unserer Küche</h2><p>Mit frischen Zutaten kreieren unsere Köche ein Erlebnis der besonderen Art. Alle Speisen gibt es auch zum Mitnehmen.</p></div>
+ <div class="kacheln">
+  <article class="kachel auf" data-kat="menue"><div class="bild"><img src="bilder/menue-platte.jpg" loading="lazy" width="1617" height="973" alt="Warmhalteplatte mit mehreren Gerichten"></div><div class="schild"><h3>Menüs</h3><small></small></div><button type="button" class="knopf voll">Menüs ansehen</button></article>
+  <article class="kachel" data-kat="huhn"><div class="bild"><img src="bilder/teller-reis.jpg" loading="lazy" width="1630" height="965" alt="Hühnerfleisch mit Reis und Curry"></div><div class="schild"><h3>Huhn</h3><small></small></div><button type="button" class="knopf voll">Huhn ansehen</button></article>
+  <article class="kachel" data-kat="topf"><div class="bild"><img src="bilder/schuessel.jpg" loading="lazy" width="1532" height="942" alt="Schale mit Broccoli, Paprika und Zwiebeln in dunkler Sauce"></div><div class="schild"><h3>Im Topf</h3><small></small></div><button type="button" class="knopf voll">Töpfe ansehen</button></article>
+  <article class="kachel" data-kat="rind"><div class="bild"><img src="bilder/rindfleisch.jpg" loading="lazy" width="1628" height="966" alt="Gebratenes Fleisch mit Paprika und Zwiebeln"></div><div class="schild"><h3>Rind</h3><small></small></div><button type="button" class="knopf voll">Rind ansehen</button></article>
+ </div>
+ <p class="klein">Serviervorschläge. Fotos digital bearbeitet.</p>
+</div></section>
+
+
+<section id="karte" class="band"><div class="innen">
+ <div class="kopfzeile"><h2>Speisekarte</h2><div class="suchwahl"><label class="suchfeld"><span class="weg-optisch">Gericht, Zutat oder Nummer suchen</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="M13.500 13.500 18 18"/></svg><input id="suche" type="search" placeholder="Gericht, Zutat oder Nummer" autocomplete="off"></label><button type="button" class="knopf" id="vorschlag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 8A7 7 0 0 0 4 6M3.500 12A7 7 0 0 0 16 14M4 2.500V6h3.500M16 17.500V14h-3.500"/></svg>Gericht vorschlagen</button></div></div>
+ <div id="karte-liste"><div id="kats" role="group" aria-label="Kategorien"></div>
+ <div class="katkopf" aria-live="polite"><h3 id="kattitel"></h3><p id="katinfo"></p></div>
+ <ul id="liste"></ul></div>
+ <p class="klein">Preise in Euro inkl. MwSt. Die Buchstaben und Zahlen unter einem Gericht zeigen Allergene und Zusatzstoffe, ein Klick erklärt sie. <button type="button" class="textknopf" data-recht="Allergene und Zusatzstoffe">Alle Kennzeichnungen</button></p>
+</div></section>
+
+<section id="buffet" class="band"><div class="innen buffet">
+ <div class="buffetbild rahmen"><img src="bilder/ente.jpg" loading="lazy" width="1181" height="1332" alt="Knusprige Ente und gebratenes Gemüse auf der Warmhalteplatte"></div>
+ <div><h2>Buffet</h2><p class="gross">Vorspeisen, Salate und Desserts mit Eis, dazu wechselnde Hauptgerichte mit knuspriger Ente, verschiedenen Fleischsorten und Meeresfrüchten.</p>
+  <div class="umschalter" role="group" aria-label="Buffet wählen"><button type="button" data-art="mittag">Mittag</button><button type="button" data-art="abend">Abend</button></div>
+  <p class="bpreis"><b id="bpreis"></b><span>pro Person, Kinder von 3 bis 10 Jahren <span id="bkind"></span></span></p>
+  <ul id="bzeiten" class="tafel"></ul>
+  <div class="rechner"><div><span>Erwachsene</span><div class="menge"><button type="button" data-gast="e" data-d="-1" aria-label="Ein Erwachsener weniger">−</button><b id="n-e"></b><button type="button" data-gast="e" data-d="1" aria-label="Ein Erwachsener mehr">+</button></div></div><div><span>Kinder</span><div class="menge"><button type="button" data-gast="k" data-d="-1" aria-label="Ein Kind weniger">−</button><b id="n-k"></b><button type="button" data-gast="k" data-d="1" aria-label="Ein Kind mehr">+</button></div></div><p aria-live="polite"><span>Zusammen</span><b id="bsumme"></b></p></div>
+  <a class="knopf voll" href="tel:+4922194589740">Tisch reservieren: 0221 945 897 40</a></div>
+</div></section>
+
+<section id="restaurant" class="band"><div class="innen">
+ <div class="kopfzeile"><h2>Unser Restaurant</h2><p>Die asiatische Küche ist verlockend aromatisch und beruht auf einer jahrtausendealten Tradition. Bei uns genießen Sie sie in Ruhe, unter warmem Licht und an gedeckten Tischen.</p></div>
+ <div class="galerie">
+  <figure class="rahmen"><img src="bilder/gastraum-abend.jpg" loading="lazy" width="1198" height="1313" alt="Gastraum mit Holzvertäfelung, roten Polsterstühlen und gedecktem Tisch"><figcaption>Der Gastraum am Abend</figcaption></figure>
+  <figure class="rahmen"><img src="bilder/festtafel.jpg" loading="lazy" width="1096" height="1395" alt="Lange Festtafel mit roten Servietten und Blumengesteck"><figcaption>Eine lange Tafel für Ihre Feier</figcaption></figure>
+  <figure class="rahmen"><img src="bilder/gastraum-fenster.jpg" loading="lazy" width="1116" height="1409" alt="Heller Gastraum mit weiß gedeckten Tischen"><figcaption>Gedeckte Tische im Gastraum</figcaption></figure>
+ </div>
+ <ul class="vorteile"><li><b>Partyservice</b>ab 10 Personen</li><li><b>Zum Mitnehmen</b>alle Speisen der Karte</li><li><b>Parkplätze</b>kostenlos am Restaurant</li></ul>
+</div></section>
+
+<section id="kontakt" class="band"><div class="innen kontakt">
+ <div><h2>So finden Sie uns</h2><address>Altonaer Str. 9<br>Ecke Wilhelm-Sollmann-Str.<br>50737 Köln-Longerich</address><div class="knoepfe"><a class="knopf voll" href="tel:+4922194589740">0221 945 897 40</a><a class="knopf" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chinesische+Mauer+Altonaer+Str.+9+50737+K%C3%B6ln">Route öffnen</a></div></div>
+ <div><h3>Öffnungszeiten</h3><p class="status"></p><ul id="zeiten" class="tafel"></ul><p class="klein">Kein Ruhetag. An Feiertagen von 11:30 bis 23:00 Uhr.</p></div>
+</div></section>
+</main>
+
+<footer><div class="innen">
+ <div class="marke" aria-hidden="true"><span>Chinesische Mauer</span></div>
+ <div class="fuss"><p>Restaurant Chinesische Mauer<br>Altonaer Str. 9, 50737 Köln</p><p class="recht"><button type="button" class="textknopf" data-recht="Impressum">Impressum</button><button type="button" class="textknopf" data-recht="Datenschutz">Datenschutz</button><button type="button" class="textknopf" data-recht="Allergene und Zusatzstoffe">Allergene</button></p></div>
+ <p class="klein">Unverbindlicher Gestaltungsentwurf. Speisekarte, Preise und Zeiten stammen von der bisherigen Website und müssen vor dem Start geprüft werden.</p>
+</div></footer>
+
+<dialog id="rdlg" aria-labelledby="rtitel"><h3 id="rtitel"></h3><p id="rtext"></p><button type="button" class="knopf" data-zu>Schließen</button></dialog>
+
+<script src="js/karte.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/stil.js?v=12"></script>
+<script src="js/effekte.js?v=12"></script>
+</body>
+</html>
