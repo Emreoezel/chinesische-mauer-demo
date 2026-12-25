@@ -34,9 +34,6 @@ if(!still){
  /* Fotos wandern im Rahmen leicht mit */
  const bilder=[...document.querySelectorAll('.rahmen img')],zug=()=>bilder.forEach(b=>{const r=b.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;b.style.translate=`0 ${((r.top+r.height/2)/innerHeight-.5)*-5}%`});addEventListener('scroll',zug,{passive:true});zug();
 
- /* Startfoto folgt der Maus ein wenig */
- const st=$('start'),fe=document.querySelector('.fenster');if(matchMedia('(hover:hover)').matches)st.addEventListener('pointermove',e=>{fe.style.setProperty('--mx',((e.clientX/innerWidth-.5)*-16).toFixed(1)+'px');fe.style.setProperty('--my',((e.clientY/innerHeight-.5)*-12).toFixed(1)+'px')});
-
  /* Dampf über dem Essen (WebGL, kleine Auflösung, nur wenn sichtbar) */
  const c=$('dampf'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});
  if(gl){const p=gl.createProgram(),teil=(a,q)=>{const s=gl.createShader(a);gl.shaderSource(s,q);gl.compileShader(s);gl.attachShader(p,s)};

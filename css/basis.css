@@ -32,7 +32,7 @@ nav{display:flex;gap:30px}nav a{position:relative;text-decoration:none;font-size
 
 /* Start */
 #start{position:relative;isolation:isolate;min-height:max(660px,100svh)}.fenster{position:relative;overflow:hidden;width:100%;height:100%}
-.fenster img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;translate:var(--mx,0) var(--my,0);transition:translate 1.2s var(--weich)}#dampf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fenster img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;animation:naeher 16s cubic-bezier(.3,0,.3,1) both}@keyframes naeher{to{scale:1.05}}#dampf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .unter{font-size:clamp(17px,1.4vw,20px);max-width:31em;color:color-mix(in srgb,var(--text) 86%,transparent)}
 .siegel{display:grid;grid-template:1fr 1fr/1fr 1fr;width:72px;height:72px;padding:7px;background:var(--siegel,var(--akzent));color:var(--siegel-text,#fff);border-radius:5px;font:600 27px/1 Zeichen,"SimSun",serif;place-items:center}
 .status{font-size:15px;display:flex;align-items:center;gap:10px}.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#a39a8d}.status.auf::before{background:#86c76a}
