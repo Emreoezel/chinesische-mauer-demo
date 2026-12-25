@@ -42,3 +42,15 @@ header::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;backgrou
 .band::before,.band::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--schuppen);opacity:.055;pointer-events:none}
 .band::after{opacity:.38;-webkit-mask:radial-gradient(260px circle at var(--gx,-400px) var(--gy,-400px),#000,#0000);mask:radial-gradient(260px circle at var(--gx,-400px) var(--gy,-400px),#000,#0000)}
 @media(min-width:1000px){#kats{background:none}}
+
+/* ---------- Knopf mit goldenem Rand und umlaufender Lichtlinie, nach dem Knopf in Corazón (Vorlage: shiny-button, 21st.dev) ---------- */
+@property --licht-winkel{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --licht-versatz{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --licht-anteil{syntax:"<percentage>";inherits:false;initial-value:5%}
+.knopf.glanz,.knopf.glanz:hover{--gold:#d6a558;--goldhell:#f3d08f;position:relative;isolation:isolate;overflow:hidden;border:2px solid transparent;
+ background:linear-gradient(var(--grund),var(--grund)) padding-box,conic-gradient(from calc(var(--licht-winkel) - var(--licht-versatz)),transparent,var(--goldhell) var(--licht-anteil),#fff calc(var(--licht-anteil)*2),var(--goldhell) calc(var(--licht-anteil)*3),transparent calc(var(--licht-anteil)*4)) border-box,linear-gradient(#a87c40,#a87c40) border-box}
+.knopf.glanz{box-shadow:0 14px 30px -16px #000;animation:licht 4s linear infinite;transition:--licht-versatz .8s cubic-bezier(.25,1,.5,1),--licht-anteil .8s cubic-bezier(.25,1,.5,1),scale .3s var(--weich)}
+.knopf.glanz::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 -.9rem 1.7rem -.4rem var(--gold);opacity:.14;transition:opacity .6s}
+.knopf.glanz:is(:hover,:focus-visible){--licht-anteil:20%;--licht-versatz:95deg}
+.knopf.glanz:is(:hover,:focus-visible)::after{opacity:.5}
+@keyframes licht{to{--licht-winkel:360deg}}
