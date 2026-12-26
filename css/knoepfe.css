@@ -1,0 +1,6 @@
+/* Hauptknöpfe und aktive Reiter: Gold auf dunklem Holz, Bordeaux steigt beim Darüberfahren auf */
+:root{--bordo:#521620;--goldtext:#ecc98d}
+:is(.knopf.voll,#kats [aria-pressed=true],.umschalter [aria-pressed=true]){background:linear-gradient(var(--bordo),var(--bordo)) 0 100%/100% 0% no-repeat padding-box,linear-gradient(#24140c,#170c07) padding-box,linear-gradient(100deg,#8d6433,#f0cf95 45%,#a87c40 70%,#e2b872) border-box;border:1.5px solid transparent;color:var(--goldtext)!important;font-weight:600;letter-spacing:.03em;box-shadow:0 14px 26px -16px #000;transition:background-size .5s var(--weich),color .3s,scale .3s var(--weich)}
+:is(.knopf.voll,#kats .knopf):hover{background-size:100% 100%,auto,auto;color:#fff3df!important}
+/* Handy: lange Knöpfe bleiben in der Spalte */
+@media(max-width:480px){.knopf.voll:not(.kachel *){padding-inline:18px;letter-spacing:.01em!important}}
