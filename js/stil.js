@@ -23,10 +23,6 @@ const impuls=e=>{if(!still)e.animate({scale:[1,1.12,1]},{duration:450,easing:'ea
 new MutationObserver(()=>impuls($('bsumme'))).observe($('bsumme'),{childList:true});
 
 if(!still){
- /* Mondtor: einmal je Besuch, blockiert nichts */
- let neu=true;try{neu=!sessionStorage.getItem('cm-tor');sessionStorage.setItem('cm-tor','1')}catch{}
- if(neu&&scrollY<5&&!location.hash){const t=document.createElement('div');t.id='tor';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i>';document.body.append(t);root.classList.add('einlass');setTimeout(()=>{t.remove();root.classList.remove('einlass')},2600)}
-
  /* Karte: Zeilen kommen beim Wechsel der Kategorie nacheinander */
  document.addEventListener('karte',()=>[...$('liste').children].slice(0,16).forEach((l,i)=>l.animate({opacity:[0,1],transform:['translateY(14px)','none']},{duration:500,delay:i*28,easing:KURVE,fill:'backwards'})));
 

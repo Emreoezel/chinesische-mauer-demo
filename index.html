@@ -9,12 +9,16 @@
 <meta name="theme-color" content="#190c08">
 <script>/* Seite startet immer oben: Sprungmarken wie #buffet bleiben nicht in der Adresse, sonst landen kopierte Links mitten auf der Seite */
 {const ohne=()=>{if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}};ohne();addEventListener('hashchange',ohne)}</script>
-<link rel="stylesheet" href="css/basis.css?v=16">
+<link rel="stylesheet" href="css/basis.css?v=18">
 <link rel="stylesheet" href="css/gestaltung.css?v=16">
 <link rel="stylesheet" href="css/schuppen.css?v=16">
 <link rel="stylesheet" href="css/uebergang.css?v=17">
 </head>
 <body>
+<script>/* Mondtor: einmal je Besuch. Steht hier oben, damit das Startbild nie vorher aufblitzt; öffnet sich, sobald das Bild bereit ist, spätestens nach 1,5 Sekunden */
+{let neu=!matchMedia('(prefers-reduced-motion:reduce)').matches;try{neu=neu&&!sessionStorage.getItem('cm-tor');sessionStorage.setItem('cm-tor','1')}catch{}
+if(neu){const r=document.documentElement,t=document.createElement('div');t.id='tor';t.setAttribute('aria-hidden','true');document.body.append(t);r.classList.add('einlass');
+addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.fenster img');Promise.race([b?b.decode().catch(()=>{}):0,new Promise(f=>setTimeout(f,1500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{r.classList.add('los');setTimeout(()=>{t.remove();r.classList.remove('einlass','los')},2600)})))})}}</script>
 <a class="sprung" href="#karte">Zur Speisekarte springen</a>
 <header id="kopf"><div class="reihe">
  <a class="logo" href="#start">Chinesische Mauer<small>Köln-Longerich</small></a>
@@ -93,7 +97,7 @@
 
 <script src="js/karte.js?v=16"></script>
 <script src="js/app.js?v=16"></script>
-<script src="js/stil.js?v=17"></script>
+<script src="js/stil.js?v=18"></script>
 <script src="js/effekte.js?v=16"></script>
 </body>
 </html>
