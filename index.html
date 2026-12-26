@@ -11,8 +11,8 @@
 {const ohne=()=>{if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}};ohne();addEventListener('hashchange',ohne)}</script>
 <link rel="stylesheet" href="css/basis.css?v=18">
 <link rel="stylesheet" href="css/gestaltung.css?v=16">
-<link rel="stylesheet" href="css/schuppen.css?v=19">
-<link rel="stylesheet" href="css/uebergang.css?v=17">
+<link rel="stylesheet" href="css/schuppen.css?v=20">
+<link rel="stylesheet" href="css/uebergang.css?v=20">
 </head>
 <body>
 <script>/* Mondtor: einmal je Besuch. Steht hier oben, damit das Startbild nie vorher aufblitzt; öffnet sich, sobald das Bild bereit ist, spätestens nach 1,5 Sekunden */
@@ -41,6 +41,7 @@ addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.fenste
  </div>
 </section>
 
+<div class="haut">
 <section id="kueche" class="band"><div class="innen">
  <div class="kopfzeile"><h2>Aus unserer Küche</h2><p>Mit frischen Zutaten kreieren unsere Köche ein Erlebnis der besonderen Art. Alle Speisen gibt es auch zum Mitnehmen.</p></div>
  <div class="kacheln">
@@ -85,6 +86,7 @@ addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.fenste
  <div><h2>So finden Sie uns</h2><address>Altonaer Str. 9<br>Ecke Wilhelm-Sollmann-Str.<br>50737 Köln-Longerich</address><div class="knoepfe"><a class="knopf voll" href="tel:+4922194589740">0221 945 897 40</a><a class="knopf" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chinesische+Mauer+Altonaer+Str.+9+50737+K%C3%B6ln">Route öffnen</a></div></div>
  <div><h3>Öffnungszeiten</h3><p class="status"></p><ul id="zeiten" class="tafel"></ul><p class="klein">Kein Ruhetag. An Feiertagen von 11:30 bis 23:00 Uhr.</p></div>
 </div></section>
+</div>
 </main>
 
 <footer><div class="innen">
@@ -97,7 +99,7 @@ addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.fenste
 
 <script src="js/karte.js?v=16"></script>
 <script src="js/app.js?v=16"></script>
-<script src="js/stil.js?v=18"></script>
-<script src="js/effekte.js?v=19"></script>
+<script src="js/stil.js?v=20"></script>
+<script src="js/effekte.js?v=20"></script>
 </body>
 </html>

@@ -1,14 +1,15 @@
-/* Übergänge zwischen den Abschnitten: Farben laufen ineinander, das Schuppenmuster läuft ohne Naht durch (Versatz --naht setzt stil.js). */
-:root{--blende:clamp(150px,20vw,300px)}
+/* Übergänge zwischen den Abschnitten: Farben laufen ineinander, Muster und Lichtschein liegen als eine Haut dahinter (.haut in schuppen.css). */
+:root{--blende:clamp(150px,20vw,300px);--fluss:clamp(240px,32vw,460px)}
 
 /* Startbild löst sich in den Seitengrund auf */
 .buehne{-webkit-mask:linear-gradient(#000 calc(100% - var(--blende)),#0000);mask:linear-gradient(#000 calc(100% - var(--blende)),#0000)}
 
-/* Dunklere Abschnitte blenden oben ein und unten aus */
-:is(#karte,#restaurant){background:linear-gradient(#0000,var(--tief) var(--blende),var(--tief) calc(100% - var(--blende)),#0000)}
+/* Dunklere Abschnitte: Farbe liegt unter dem Muster, blendet mit weicher Kurve ein und aus */
+:is(#karte,#restaurant){background:none}
+:is(#karte,#restaurant)::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--tief);pointer-events:none;
+ --kurve:#0000,#0000001a calc(var(--fluss)*.2),#00000059 calc(var(--fluss)*.4),#000000a6 calc(var(--fluss)*.6),#000000e6 calc(var(--fluss)*.8),#000 var(--fluss);
+ -webkit-mask:linear-gradient(var(--kurve)),linear-gradient(to top,var(--kurve));-webkit-mask-composite:source-in;mask:linear-gradient(var(--kurve)),linear-gradient(to top,var(--kurve));mask-composite:intersect}
 
-/* Muster: durchgehend, am Anfang und am Ende weich */
-.band::before,.band::after{background-position:0 var(--naht,0px)}
-#kueche::before{-webkit-mask:linear-gradient(#0000,#000 var(--blende));mask:linear-gradient(#0000,#000 var(--blende))}
-#kontakt::before{-webkit-mask:linear-gradient(#000 calc(100% - var(--blende)),#0000);mask:linear-gradient(#000 calc(100% - var(--blende)),#0000)}
+/* Muster: am Anfang und am Ende weich */
+.haut::before{-webkit-mask:linear-gradient(#0000,#000 var(--blende),#000 calc(100% - var(--blende)),#0000);mask:linear-gradient(#0000,#000 var(--blende),#000 calc(100% - var(--blende)),#0000)}
 footer{border-top-color:transparent}

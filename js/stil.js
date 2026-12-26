@@ -6,13 +6,9 @@ const KURVE='cubic-bezier(.16,1,.3,1)';
 /* ---------- Kopfzeile und aktiver Menüpunkt beim Scrollen ---------- */
 const kopf=$('kopf'),links=[...document.querySelectorAll('#kopf nav a')];let y0=scrollY;
 function rolle(){const y=Math.max(0,scrollY);kopf.classList.toggle('oben',y<40);if(y<120)kopf.classList.remove('weg');else if(Math.abs(y-y0)>8)kopf.classList.toggle('weg',y>y0);if(Math.abs(y-y0)>8||y<120)y0=y;
- let a='';for(const s of document.querySelectorAll('main>section'))if(s.getBoundingClientRect().top<innerHeight*.45)a=s.id;links.forEach(l=>l.hash==='#'+a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'))}
+ let a='';for(const s of document.querySelectorAll('main section'))if(s.getBoundingClientRect().top<innerHeight*.45)a=s.id;links.forEach(l=>l.hash==='#'+a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'))}
 addEventListener('scroll',rolle,{passive:true});rolle();
 kopf.addEventListener('focusin',()=>kopf.classList.remove('weg'));
-
-/* ---------- Schuppenmuster läuft über die Abschnittsgrenzen durch (Kachel 44px) ---------- */
-const baender=[...document.querySelectorAll('.band')],naht=()=>{const o=baender[0].getBoundingClientRect().top;baender.map(b=>(b.getBoundingClientRect().top-o)%44).forEach((v,i)=>baender[i].style.setProperty('--naht',-v+'px'))};
-const mass=new ResizeObserver(naht);baender.forEach(b=>mass.observe(b));
 
 /* ---------- Foto-Kacheln ---------- */
 const kacheln=[...document.querySelectorAll('.kachel')],auf=k=>kacheln.forEach(x=>x.classList.toggle('auf',x===k));

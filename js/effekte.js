@@ -30,5 +30,8 @@ if(!still){
 }
 
 /* ---------- Schuppen leuchten unter dem Zeiger auf ---------- */
-if(maus)document.querySelectorAll('.band').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')}));
+/* Ein Schein für alle Abschnitte: folgt dem Zeiger auch beim Scrollen, das Muster darin bleibt deckungsgleich (Kachel 44px) */
+if(maus){const haut=document.querySelector('.haut'),s=document.createElement('i');s.className='schein';s.setAttribute('aria-hidden','true');haut.append(s);let mx=0,my=0,da=false,wartet=false;
+ const setze=()=>{wartet=false;const r=haut.getBoundingClientRect(),x=Math.round(mx-r.left-260),y=Math.round(my-r.top-260),an=da&&my>=r.top&&my<=r.bottom;s.classList.toggle('an',an);if(!an)return;s.style.transform=`translate(${x}px,${y}px)`;s.style.backgroundPosition=`${-x%44}px ${-y%44}px`},bald=()=>{if(!wartet){wartet=true;requestAnimationFrame(setze)}};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;da=true;bald()},{passive:true});addEventListener('scroll',bald,{passive:true});document.documentElement.addEventListener('pointerleave',()=>{da=false;bald()})}
 }
