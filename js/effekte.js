@@ -15,8 +15,8 @@ $('vorschlag').onclick=()=>{if(dreht)return;let g;do g=haupt[Math.floor(Math.ran
  if(still){fertig();return}let i=0;const lauf=()=>{if(++i>14){fertig();return}$('kattitel').textContent=haupt[Math.floor(Math.random()*haupt.length)].name;setTimeout(lauf,45+i*i*.9)};lauf()};
 
 if(!still){
- /* ---------- Kacheln neigen sich zur Maus ---------- */
- if(maus)document.querySelectorAll('.kachel').forEach(k=>{k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');k.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');k.style.setProperty('--lx',x*100+'%');k.style.setProperty('--ly',y*100+'%')});k.addEventListener('pointerleave',()=>['--rx','--ry'].forEach(v=>k.style.removeProperty(v)))});
+ /* ---------- Licht auf den Kacheln folgt der Maus ---------- */
+ if(maus)document.querySelectorAll('.kachel').forEach(k=>{k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k.style.setProperty('--lx',x*100+'%');k.style.setProperty('--ly',y*100+'%')})});
 
  /* ---------- Fotos erscheinen wie mit dem Tuschepinsel aufgedeckt ---------- */
  const klecks=(c,x,y,r,s)=>{const g=c.createRadialGradient(x,y,r*.35,x,y,r);g.addColorStop(0,'#000');g.addColorStop(.7,'#000d');g.addColorStop(1,'#0000');c.fillStyle=g;c.beginPath();for(let i=0;i<=36;i++){const a=i/36*Math.PI*2,w=r*(.82+.12*Math.sin(a*3+s)+.07*Math.sin(a*5+s*2.1)+.04*Math.sin(a*7+s*.7));c.lineTo(x+Math.cos(a)*w,y+Math.sin(a)*w)}c.fill()};

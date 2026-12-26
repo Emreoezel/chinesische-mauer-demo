@@ -27,7 +27,6 @@ header::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;backgrou
 .suchwahl{justify-self:end;display:flex;flex-wrap:wrap;gap:12px;width:100%;justify-content:flex-end}.suchwahl .suchfeld{flex:1 1 260px;width:auto;max-width:400px}.suchwahl .knopf{min-height:54px;padding-inline:22px}.suchwahl .knopf svg{width:20px;margin-right:10px;transition:rotate .8s var(--weich)}.suchwahl .knopf:hover svg{rotate:180deg}
 @media(max-width:860px){.suchwahl .suchfeld,.suchwahl .knopf{flex:1 1 100%;max-width:none}}
 .wuerfelt #kattitel{color:var(--hell)}
-.kacheln{perspective:1400px}.kachel{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--weich)}
 .kachel::before{content:"";position:absolute;inset:2px;z-index:1;pointer-events:none;background:radial-gradient(340px circle at var(--lx,50%) var(--ly,50%),#ffdca833,#0000 70%);opacity:0;transition:opacity .4s}.kachel:hover::before{opacity:1}.schild,.kachel .knopf{z-index:2}
 .tusche{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.buffetbild{position:relative}@media print{.tusche{display:none}}
 
