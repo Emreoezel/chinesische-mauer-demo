@@ -8,13 +8,6 @@ let ueber=null;function zeige(){const a=ueber||links.find(l=>l.hasAttribute('ari
 links.forEach(l=>{l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){ueber=l;zeige()}});l.addEventListener('focus',()=>{ueber=l;zeige()});l.addEventListener('blur',()=>{ueber=null;zeige()})});nav.addEventListener('pointerleave',()=>{ueber=null;zeige()});
 new MutationObserver(zeige).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',zeige);document.fonts.ready.then(zeige);
 
-/* Kategorien direkt aus dem Reiter "Karte" öffnen */
-const klappe=document.createElement('div');klappe.className='klappe';klappe.innerHTML=KARTE.map(k=>`<button type="button" data-ziel="${k.id}">${k.name}</button>`).join('');links[0].after(klappe);
-const auf=j=>nav.classList.toggle('offen',j);let zu;addEventListener('scroll',()=>auf(false),{passive:true});
-[links[0],klappe].forEach(e=>{e.addEventListener('pointerenter',()=>{clearTimeout(zu);auf(true)});e.addEventListener('pointerleave',()=>zu=setTimeout(()=>auf(false),160))});
-nav.addEventListener('focusin',e=>auf(e.target===links[0]&&e.target.matches(':focus-visible')||klappe.contains(e.target)));nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))auf(false)});nav.addEventListener('keydown',e=>{if(e.key==='Escape'){auf(false);links[0].focus();auf(false)}});
-klappe.onclick=e=>{const b=e.target.closest('button');if(!b)return;auf(false);b.blur();$('kats').querySelector(`[data-kat="${b.dataset.ziel}"]`).click();$('karte-liste').scrollIntoView()};
-
 /* ---------- Gericht vorschlagen: Namen laufen durch, eines bleibt stehen ---------- */
 const haupt=KARTE.filter(k=>k.beilage).flatMap(k=>k.liste);let dreht=false,letztes=null;
 $('vorschlag').onclick=()=>{if(dreht)return;let g;do g=haupt[Math.floor(Math.random()*haupt.length)];while(g===letztes);letztes=g;dreht=true;const k=$('karte-liste');k.classList.add('wuerfelt');const kopf=k.querySelector('.katkopf');kopf.setAttribute('aria-live','off');
