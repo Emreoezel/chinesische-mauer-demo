@@ -10,6 +10,10 @@ function rolle(){const y=Math.max(0,scrollY);kopf.classList.toggle('oben',y<40);
 addEventListener('scroll',rolle,{passive:true});rolle();
 kopf.addEventListener('focusin',()=>kopf.classList.remove('weg'));
 
+/* ---------- Schuppenmuster läuft über die Abschnittsgrenzen durch (Kachel 44px) ---------- */
+const baender=[...document.querySelectorAll('.band')],naht=()=>{const o=baender[0].getBoundingClientRect().top;baender.map(b=>(b.getBoundingClientRect().top-o)%44).forEach((v,i)=>baender[i].style.setProperty('--naht',-v+'px'))};
+const mass=new ResizeObserver(naht);baender.forEach(b=>mass.observe(b));
+
 /* ---------- Foto-Kacheln ---------- */
 const kacheln=[...document.querySelectorAll('.kachel')],auf=k=>kacheln.forEach(x=>x.classList.toggle('auf',x===k));
 kacheln.forEach(k=>{k.addEventListener('click',()=>auf(k));k.addEventListener('focusin',()=>auf(k));if(matchMedia('(hover:hover)').matches)k.addEventListener('pointerenter',()=>auf(k))});

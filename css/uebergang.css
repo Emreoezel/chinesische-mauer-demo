@@ -1,0 +1,14 @@
+/* Übergänge zwischen den Abschnitten: Farben laufen ineinander, das Schuppenmuster läuft ohne Naht durch (Versatz --naht setzt stil.js). */
+:root{--blende:clamp(150px,20vw,300px)}
+
+/* Startbild löst sich in den Seitengrund auf */
+.buehne{-webkit-mask:linear-gradient(#000 calc(100% - var(--blende)),#0000);mask:linear-gradient(#000 calc(100% - var(--blende)),#0000)}
+
+/* Dunklere Abschnitte blenden oben ein und unten aus */
+:is(#karte,#restaurant){background:linear-gradient(#0000,var(--tief) var(--blende),var(--tief) calc(100% - var(--blende)),#0000)}
+
+/* Muster: durchgehend, am Anfang und am Ende weich */
+.band::before,.band::after{background-position:0 var(--naht,0px)}
+#kueche::before{-webkit-mask:linear-gradient(#0000,#000 var(--blende));mask:linear-gradient(#0000,#000 var(--blende))}
+#kontakt::before{-webkit-mask:linear-gradient(#000 calc(100% - var(--blende)),#0000);mask:linear-gradient(#000 calc(100% - var(--blende)),#0000)}
+footer{border-top-color:transparent}
